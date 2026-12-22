@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Beans de arquitectura de la librería: servicios recuperados de la arquitectura y bean abstracto de la librería.
+  Lo genera la APX CLI; la aplicación NO debe modificarlo (General, pág. 40).
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="applicationConfigurationService" factory-bean="applicationConfigurationServiceFactory"
+          factory-method="getApplicationConfigurationService">
+        <constructor-arg type="org.osgi.framework.BundleContext" ref="bundleContext"/>
+    </bean>
+
+    <bean id="jdbcUtils" factory-bean="jdbcUtilsFactory" factory-method="getJdbcUtils">
+        <constructor-arg type="org.osgi.framework.BundleContext" ref="bundleContext"/>
+    </bean>
+
+    <bean id="simuR001Abstract" abstract="true" class="com.bbva.simu.lib.r001.impl.SIMUR001Abstract">
+        <property name="applicationConfigurationService" ref="applicationConfigurationService"/>
+        <property name="jdbcUtils" ref="jdbcUtils"/>
+    </bean>
+</beans>

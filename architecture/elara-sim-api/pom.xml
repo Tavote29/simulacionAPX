@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  API de la arquitectura simulada: las clases y firmas que documenta APX (AbstractTransaction, AbstractLibrary,
+  Severity, Advice, JdbcUtils, excepciones capturables...), en sus paquetes originales para que los imports del
+  alumno sean los mismos que en el banco. Reimplementación didáctica: no es código de BBVA.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>sim.apx</groupId>
+        <artifactId>architecture</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>elara-sim-api</artifactId>
+    <packaging>bundle</packaging>
+    <name>Simulador APX - API de arquitectura</name>
+
+    <dependencies>
+        <!-- compile (no provided): AbstractTransaction implementa BundleActivator, así que quien la extiende
+             necesita osgi.core al compilar. No se embebe: en runtime lo aporta Felix. -->
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>osgi.core</artifactId>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <configuration>
+                    <instructions>
+                        <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
+                        <Bundle-Category>architecture</Bundle-Category>
+                        <Export-Package>com.bbva.elara.*;version=${arc.osgi.version},com.bbva.apx.exception.*;version=${arc.osgi.version},sim.spi;version=${arc.osgi.version}</Export-Package>
+                    </instructions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

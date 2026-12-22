@@ -1,0 +1,39 @@
+meta {
+  name: 03 SIMUT001 Falta el parámetro obligatorio
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT001
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 409 y Return-Code 06", function() {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getHeader("return-code")).to.equal("06");
+  });
+
+  test("la arquitectura rechaza antes de ejecutar (ARQ00000004)", function() {
+    expect(res.getBody().advices[0].code).to.equal("ARQ00000004");
+  });
+}
+
+docs {
+  Pre-acción de la arquitectura: accountId es mandatory en el descriptor SIMUT001-01-MX.xml.
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Descriptor de la transacción: su especificación de API (General, pág. 91). La arquitectura lo usa para validar
+  y convertir el JSON de entrada y de salida. De aquí se genera AbstractSIMUT00101MXTransaction en cada build.
+-->
+<transaction xmlns="http://www.w3schools.com" transactionName="SIMUT001" application="SIMU" version="01"
+             country="MX" language="ES">
+    <paramsIn>
+        <parameter order="1" name="accountId" type="String" length="10" mandatory="1"/>
+    </paramsIn>
+    <paramsOut>
+        <dto order="1" name="account" package="com.bbva.simu.dto.accounts.AccountDTO" artifact="SIMUC001"
+             mandatory="0"/>
+    </paramsOut>
+    <description>Gets an account by its identifier</description>
+</transaction>

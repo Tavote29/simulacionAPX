@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Servicios OSGi de arquitectura que importa la librería y servicio que exporta.
+  Lo genera la APX CLI; la aplicación NO debe modificarlo (General, págs. 39-40).
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/osgi
+                           http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+    <osgi:reference id="applicationConfigurationServiceFactory" bean-name="applicationConfigurationServiceFactory"
+                    interface="com.bbva.elara.configuration.manager.application.factory.ApplicationConfigurationServiceFactory"/>
+
+    <osgi:reference id="jdbcUtilsFactory" bean-name="jdbcUtilsFactory"
+                    interface="com.bbva.elara.utility.jdbc.connector.factory.JdbcUtilsFactory"/>
+
+    <osgi:service id="simuR001Osgi" ref="simuR001" interface="com.bbva.simu.lib.r001.SIMUR001"/>
+</beans>

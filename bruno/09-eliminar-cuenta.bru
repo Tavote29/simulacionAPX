@@ -1,0 +1,37 @@
+meta {
+  name: 09 SIMUT005 Eliminar cuenta
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT005
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "{{newAccountId}}"
+  }
+}
+
+tests {
+  test("HTTP 200 y Return-Code 00", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("return-code")).to.equal("00");
+  });
+}
+
+docs {
+  Sin parámetros de salida: data viene vacío.
+}

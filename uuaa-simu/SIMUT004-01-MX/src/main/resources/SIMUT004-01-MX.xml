@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Descriptor de SIMUT004-01-MX: especificación de API de la transacción (General, pág. 91). -->
+<transaction xmlns="http://www.w3schools.com" transactionName="SIMUT004" application="SIMU" version="01"
+             country="MX" language="ES">
+    <paramsIn>
+        <parameter order="1" name="accountId" type="String" length="10" mandatory="1"/>
+        <parameter order="2" name="holderName" type="String" length="80" mandatory="0"/>
+        <parameter order="3" name="statusType" type="String" length="10" mandatory="0"/>
+    </paramsIn>
+    <paramsOut>
+        <dto order="1" name="account" package="com.bbva.simu.dto.accounts.AccountDTO" artifact="SIMUC001"
+             mandatory="0"/>
+    </paramsOut>
+    <description>Changes the holder name and/or the status of an account</description>
+</transaction>

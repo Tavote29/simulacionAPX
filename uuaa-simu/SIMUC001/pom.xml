@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTO SIMUC001: entidades de negocio de la UUAA SIMU (apx init dto, APX CLI pág. 67). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.bbva.simu</groupId>
+        <artifactId>uuaa-simu</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>SIMUC001</artifactId>
+    <packaging>bundle</packaging>
+    <name>SIMUC001 - DTO de cuentas</name>
+
+    <properties>
+        <!-- Excepcionalmente, los proyectos DTO pueden excluirse de la cobertura (Patrones y antipatrones, pág. 27).
+             Por eso este módulo no declara el plugin de JaCoCo. -->
+        <sonar.coverage.exclusions>/src/main/java/com/bbva/simu/dto/**/*.java</sonar.coverage.exclusions>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Puerta de calidad: reglas APX (las ejecuta Surefire) -->
+        <dependency>
+            <groupId>sim.apx</groupId>
+            <artifactId>sim-quality</artifactId>
+            <version>${sim.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <configuration>
+                    <instructions>
+                        <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
+                        <Bundle-Category>dto</Bundle-Category>
+                        <Export-Package>com.bbva.simu.dto.*</Export-Package>
+                    </instructions>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

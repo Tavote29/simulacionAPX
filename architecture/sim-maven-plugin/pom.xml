@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Plugin de Maven del simulador. Goal generate-abstract: lee el descriptor de la transacción
+  ([UUAA]T[CODE]-[VERSION]-[COUNTRY].xml) y genera la clase abstracta con sus getters y setters, como hace la
+  APX CLI al agregar parámetros. Se genera en cada build, en target/generated-sources: no se edita a mano.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>sim.apx</groupId>
+        <artifactId>architecture</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>sim-maven-plugin</artifactId>
+    <packaging>maven-plugin</packaging>
+    <name>Simulador APX - plugin de Maven</name>
+
+    <properties>
+        <maven.api.version>3.9.9</maven.api.version>
+        <plugin.tools.version>3.15.1</plugin.tools.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>sim.apx</groupId>
+            <artifactId>sim-descriptor</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-plugin-api</artifactId>
+            <version>${maven.api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-core</artifactId>
+            <version>${maven.api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven.plugin-tools</groupId>
+            <artifactId>maven-plugin-annotations</artifactId>
+            <version>${plugin.tools.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-plugin-plugin</artifactId>
+                <version>${plugin.tools.version}</version>
+                <configuration>
+                    <goalPrefix>sim</goalPrefix>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

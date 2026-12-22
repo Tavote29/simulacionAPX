@@ -1,0 +1,41 @@
+meta {
+  name: 08 SIMUT005 Eliminar cuenta con saldo
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT005
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "0100000001"
+  }
+}
+
+tests {
+  test("HTTP 409 y Return-Code 06", function() {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getHeader("return-code")).to.equal("06");
+  });
+
+  test("aviso SIMU00000004", function() {
+    expect(res.getBody().advices[0].code).to.equal("SIMU00000004");
+  });
+}
+
+docs {
+  Regla de negocio de la librería: solo se elimina con saldo cero.
+}

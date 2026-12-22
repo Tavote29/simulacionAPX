@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Descriptor de SIMUT005-01-MX: especificación de API de la transacción (General, pág. 91). -->
+<transaction xmlns="http://www.w3schools.com" transactionName="SIMUT005" application="SIMU" version="01"
+             country="MX" language="ES">
+    <paramsIn>
+        <parameter order="1" name="accountId" type="String" length="10" mandatory="1"/>
+    </paramsIn>
+    <paramsOut/>
+    <description>Deletes an account whose balance is zero</description>
+</transaction>

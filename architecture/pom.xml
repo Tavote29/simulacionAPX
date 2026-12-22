@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  "La arquitectura" del simulador: runtime OSGi (Felix), API con los nombres de clase de APX
+  y herramientas de build. El alumno no la modifica (como en APX, donde la arquitectura la
+  mantiene otro equipo).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>sim.apx</groupId>
+    <artifactId>architecture</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>Simulador APX - arquitectura</name>
+
+    <modules>
+        <module>sim-descriptor</module>
+        <module>sim-maven-plugin</module>
+        <module>sim-quality</module>
+        <module>elara-sim-api</module>
+        <module>elara-sim-runtime</module>
+        <module>runtime-dist</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- Versión de los paquetes exportados por la arquitectura (en APX: ${arc.osgi.version}, General pág. 83) -->
+        <arc.osgi.version>8.2.0</arc.osgi.version>
+
+        <!-- Runtime OSGi (validado en el spike de la fase 1 con JDK 21 y release 17) -->
+        <felix.main.version>7.0.5</felix.main.version>
+        <felix.http.jetty12.version>2.0.10</felix.http.jetty12.version>
+        <felix.servlet-api.version>6.1.0</felix.servlet-api.version>
+        <felix.webconsole.version>5.1.0</felix.webconsole.version>
+        <felix.inventory.version>2.0.0</felix.inventory.version>
+        <felix.fileinstall.version>3.7.4</felix.fileinstall.version>
+        <felix.log.version>1.3.0</felix.log.version>
+        <owasp.encoder.version>1.3.1</owasp.encoder.version>
+        <slf4j.version>2.0.17</slf4j.version>
+        <spifly.version>1.3.7</spifly.version>
+        <asm.version>9.8</asm.version>
+
+        <!-- APIs de compilación -->
+        <osgi.core.version>8.0.0</osgi.core.version>
+        <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
+
+        <!-- Build y pruebas -->
+        <maven-bundle-plugin.version>5.1.9</maven-bundle-plugin.version>
+        <junit.jupiter.version>5.11.4</junit.jupiter.version>
+        <mockito.version>5.14.2</mockito.version>
+        <spring.version>6.2.19</spring.version>
+        <h2.version>2.3.232</h2.version>
+        <jackson.version>2.18.4</jackson.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>osgi.core</artifactId>
+                <version>${osgi.core.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.servlet</groupId>
+                <artifactId>jakarta.servlet-api</artifactId>
+                <version>${jakarta.servlet.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.jupiter.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>3.1.3</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>3.1.3</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.felix</groupId>
+                    <artifactId>maven-bundle-plugin</artifactId>
+                    <version>${maven-bundle-plugin.version}</version>
+                    <extensions>true</extensions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>3.8.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

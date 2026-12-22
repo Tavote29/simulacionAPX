@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lanzador del simulador APX (macOS / Linux / Git Bash). Toda la logica esta en tools/Sim.java.
+cd "$(dirname "$0")" || exit 1
+exec java tools/Sim.java "$@"

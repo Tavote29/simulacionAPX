@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Unidad de despliegue online de la UUAA SIMU: transacciones, librerías y DTO que comparten versión y se
+  despliegan juntos (APX CLI, pág. 41).
+
+  REGLA APX: este pom padre NO declara dependencias. Cada componente declara las suyas en su propio pom
+  (Patrones y antipatrones, pág. 24). Aquí solo van los módulos, propiedades y la configuración de plugins.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bbva.simu</groupId>
+    <artifactId>uuaa-simu</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>SIMU - unidad de despliegue online</name>
+
+    <modules>
+        <module>SIMUC001</module>
+        <module>SIMUR001</module>
+        <module>SIMUR001IMPL</module>
+        <module>SIMUT001-01-MX</module>
+        <module>SIMUT002-01-MX</module>
+        <module>SIMUT003-01-MX</module>
+        <module>SIMUT004-01-MX</module>
+        <module>SIMUT005-01-MX</module>
+        <module>SIMUT006-01-MX</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- Versión de la arquitectura (simulada) con la que se compila -->
+        <arc.osgi.version>8.2.0</arc.osgi.version>
+        <sim.version>0.1.0</sim.version>
+        <slf4j.version>2.0.17</slf4j.version>
+        <junit.version>4.13.2</junit.version>
+        <mockito.version>5.14.2</mockito.version>
+
+        <!-- Cobertura con JaCoCo (General, pág. 83; Arquitectura, págs. 260-261). En el pom de APX
+             jacoco.no.coverage vale 0.00 y el umbral real lo pone el Quality Gate de Sonar sobre código nuevo
+             (Patrones y antipatrones, pág. 27). El 80 % viene del material previo de Accenture; aquí se exige
+             sobre todo el bundle, por líneas. -->
+        <jacoco.type.coverage>LINE</jacoco.type.coverage>
+        <jacoco.no.coverage>0.80</jacoco.no.coverage>
+        <!-- Vacío si JaCoCo no corre en el módulo (DTO, interfaz); prepare-agent lo rellena si corre. -->
+        <argLine></argLine>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.felix</groupId>
+                    <artifactId>maven-bundle-plugin</artifactId>
+                    <version>5.1.9</version>
+                    <extensions>true</extensions>
+                </plugin>
+                <plugin>
+                    <groupId>sim.apx</groupId>
+                    <artifactId>sim-maven-plugin</artifactId>
+                    <version>${sim.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+                <!-- Pruebas unitarias + puerta de calidad: las reglas APX de sim-quality se ejecutan como pruebas
+                     de cada componente (dependenciesToScan). -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.2</version>
+                    <configuration>
+                        <argLine>@{argLine} -XX:+EnableDynamicAgentLoading -Xshare:off</argLine>
+                        <dependenciesToScan>
+                            <dependency>sim.apx:sim-quality</dependency>
+                        </dependenciesToScan>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>0.8.13</version>
+                    <executions>
+                        <execution>
+                            <id>default-prepare-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                            <configuration>
+                                <!-- Sin acumular: sim deploy no hace clean y la cobertura de una corrida anterior
+                                     no debe contar para la actual. -->
+                                <append>false</append>
+                            </configuration>
+                        </execution>
+                        <execution>
+                            <id>default-report</id>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>default-check</id>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                            <configuration>
+                                <rules>
+                                    <rule>
+                                        <element>BUNDLE</element>
+                                        <limits>
+                                            <limit>
+                                                <counter>${jacoco.type.coverage}</counter>
+                                                <value>COVEREDRATIO</value>
+                                                <minimum>${jacoco.no.coverage}</minimum>
+                                            </limit>
+                                        </limits>
+                                    </rule>
+                                </rules>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>3.1.3</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

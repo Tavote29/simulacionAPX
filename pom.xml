@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Simulador de entrenamiento "estilo APX Online".
+  Reimplementación didáctica, escrita desde cero a partir de la documentación pública de APX.
+  No es código de BBVA ni de Accenture.
+
+  Este pom solo agrega módulos. La arquitectura simulada vive en architecture/;
+  la unidad de despliegue de la aplicación (UUAA SIMU) vive en uuaa-simu/.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>sim.apx</groupId>
+    <artifactId>simulador-apx</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>Simulador APX (agregador)</name>
+
+    <modules>
+        <module>architecture</module>
+        <module>uuaa-simu</module>
+    </modules>
+</project>

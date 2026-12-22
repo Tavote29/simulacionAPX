@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Puerta de calidad del simulador (hace las veces de las reglas de Sonar y de Samuel): reglas de APX comprobadas con
+  ArchUnit sobre target/classes de cada componente. Cada componente la declara como dependencia de test y Surefire
+  la ejecuta con dependenciesToScan. Si una regla falla, falla el build y sim deploy no despliega.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>sim.apx</groupId>
+        <artifactId>architecture</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>sim-quality</artifactId>
+    <name>Simulador APX - puerta de calidad (reglas APX)</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit</artifactId>
+            <version>1.4.1</version>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Las reglas viven en src/main para publicarse en el jar; Surefire solo ejecuta aquí src/test. -->
+</project>

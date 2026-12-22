@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SIMUR001IMPL: implementación de la librería de cuentas (lógica de negocio y acceso a datos). General, pág. 38. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.bbva.simu</groupId>
+        <artifactId>uuaa-simu</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>SIMUR001IMPL</artifactId>
+    <packaging>bundle</packaging>
+    <name>SIMUR001IMPL - librería de cuentas (implementación)</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.bbva.simu</groupId>
+            <artifactId>SIMUR001</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.bbva.simu</groupId>
+            <artifactId>SIMUC001</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>sim.apx</groupId>
+            <artifactId>elara-sim-api</artifactId>
+            <version>${sim.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Puerta de calidad: reglas APX (las ejecuta Surefire) -->
+        <dependency>
+            <groupId>sim.apx</groupId>
+            <artifactId>sim-quality</artifactId>
+            <version>${sim.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <configuration>
+                    <instructions>
+                        <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
+                        <Bundle-Category>library-jdbc</Bundle-Category>
+                        <Export-Package>!*</Export-Package>
+                        <Private-Package>com.bbva.simu.lib.r001.impl</Private-Package>
+                    </instructions>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

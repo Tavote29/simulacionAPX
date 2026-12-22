@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Descriptor de SIMUT002-01-MX: especificación de API de la transacción (General, pág. 91). -->
+<transaction xmlns="http://www.w3schools.com" transactionName="SIMUT002" application="SIMU" version="01"
+             country="MX" language="ES">
+    <paramsIn/>
+    <paramsOut>
+        <list order="1" name="accountList" mandatory="0">
+            <dto package="com.bbva.simu.dto.accounts.AccountDTO" artifact="SIMUC001"/>
+        </list>
+    </paramsOut>
+    <description>Lists every account</description>
+</transaction>

@@ -1,0 +1,14 @@
+-- Esquema de la UUAA SIMU. Se ejecuta solo la primera vez (si la base no tiene tablas).
+-- Para empezar de cero: detén el runtime y borra runtime/data.
+CREATE SCHEMA IF NOT EXISTS SIMU;
+
+CREATE TABLE SIMU.T_SIMU_ACCOUNT (
+    ACCOUNT_ID      VARCHAR(10)    NOT NULL,
+    HOLDER_NAME     VARCHAR(80)    NOT NULL,
+    CURRENCY_CODE   CHAR(3)        NOT NULL,
+    BALANCE_AMOUNT  DECIMAL(17, 2) NOT NULL,
+    STATUS_TYPE     VARCHAR(10)    NOT NULL,
+    OPENING_DATE    DATE           NOT NULL,
+    CONSTRAINT PK_T_SIMU_ACCOUNT PRIMARY KEY (ACCOUNT_ID),
+    CONSTRAINT CK_T_SIMU_ACCOUNT_STATUS CHECK (STATUS_TYPE IN ('ACTIVE', 'BLOCKED', 'CLOSED'))
+);

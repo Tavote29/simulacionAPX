@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<transaction xmlns="http://www.w3schools.com" transactionName="SIMUT999" application="SIMU" version="01"
+             country="MX" language="ES">
+    <paramsIn>
+        <parameter order="2" name="limit" type="Long" mandatory="0"/>
+        <parameter order="1" name="customerIn" type="String" length="10" mandatory="1"/>
+        <dto order="3" name="filter" package="com.bbva.simu.dto.accounts.AccountDTO" artifact="SIMUC001"/>
+    </paramsIn>
+    <paramsOut>
+        <list order="1" name="customerList" mandatory="0">
+            <dto package="com.bbva.simu.dto.accounts.AccountDTO" artifact="SIMUC001"/>
+        </list>
+        <parameter order="2" name="total" type="Double"/>
+    </paramsOut>
+    <description>Test transaction</description>
+</transaction>

@@ -1,0 +1,42 @@
+meta {
+  name: 07 SIMUT004 Modificar estado
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT004
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "{{newAccountId}}",
+    "statusType": "BLOCKED"
+  }
+}
+
+tests {
+  test("HTTP 200 y Return-Code 00", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("return-code")).to.equal("00");
+  });
+
+  test("queda bloqueada", function() {
+    expect(res.getBody().data.account.statusType).to.equal("BLOCKED");
+  });
+}
+
+docs {
+  Solo cambia los campos que se envían.
+}

@@ -1,0 +1,37 @@
+meta {
+  name: 10 SIMUT005 Eliminar cuenta inexistente
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT005
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "{{newAccountId}}"
+  }
+}
+
+tests {
+  test("HTTP 404 y Return-Code 64", function() {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getHeader("return-code")).to.equal("64");
+  });
+}
+
+docs {
+  Ya no existe: RESOURCE_NOT_FOUND_ENR.
+}

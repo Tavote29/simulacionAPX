@@ -1,0 +1,44 @@
+meta {
+  name: 06 SIMUT003 Abrir cuenta duplicada
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT003
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "account": {
+      "accountId": "{{newAccountId}}",
+      "holderName": "Cuenta de prueba Bruno"
+    }
+  }
+}
+
+tests {
+  test("HTTP 409 y Return-Code 06", function() {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getHeader("return-code")).to.equal("06");
+  });
+
+  test("aviso SIMU00000002", function() {
+    expect(res.getBody().advices[0].code).to.equal("SIMU00000002");
+  });
+}
+
+docs {
+  La librería captura DuplicateKeyException (capturable, Patrones y antipatrones pág. 14) y agrega un aviso; la transacción fija ENR.
+}

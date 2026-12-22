@@ -1,0 +1,41 @@
+meta {
+  name: 02 SIMUT001 Consultar cuenta inexistente
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT001
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "0199999999"
+  }
+}
+
+tests {
+  test("HTTP 404 y Return-Code 64", function() {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getHeader("return-code")).to.equal("64");
+  });
+
+  test("aviso SIMU00000001", function() {
+    expect(res.getBody().advices[0].code).to.equal("SIMU00000001");
+  });
+}
+
+docs {
+  La librería agrega el aviso SIMU00000001 y la transacción fija RESOURCE_NOT_FOUND_ENR (64 → HTTP 404).
+}

@@ -1,0 +1,39 @@
+meta {
+  name: 04 SIMUT002 Listar cuentas
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT002
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 200 y Return-Code 00", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("return-code")).to.equal("00");
+  });
+
+  test("devuelve una lista", function() {
+    expect(res.getBody().data.accountList).to.be.an("array").that.is.not.empty;
+  });
+}
+
+docs {
+  Salida de tipo lista de DTO (accountList).
+}

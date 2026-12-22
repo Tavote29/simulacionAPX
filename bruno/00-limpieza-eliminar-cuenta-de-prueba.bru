@@ -1,0 +1,36 @@
+meta {
+  name: 00 Limpieza: elimina la cuenta de prueba si quedó de una corrida anterior
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT005
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "{{newAccountId}}"
+  }
+}
+
+tests {
+  test("200 (la había) o 404 (no la había)", function() {
+    expect([200, 404]).to.include(res.getStatus());
+  });
+}
+
+docs {
+  Deja la colección repetible: borra la cuenta {{newAccountId}} si existe.
+}

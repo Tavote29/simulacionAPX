@@ -1,0 +1,46 @@
+meta {
+  name: 05 SIMUT003 Abrir cuenta
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT003
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "account": {
+      "accountId": "{{newAccountId}}",
+      "holderName": "Cuenta de prueba Bruno"
+    }
+  }
+}
+
+tests {
+  test("HTTP 200 y Return-Code 00", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("return-code")).to.equal("00");
+  });
+
+  test("aplica los valores por defecto", function() {
+    const account = res.getBody().data.account;
+    expect(account.statusType).to.equal("ACTIVE");
+    expect(account.currencyCode).to.equal("MXN");
+  });
+}
+
+docs {
+  Entrada de tipo DTO. La divisa por defecto sale de config/SIMU.properties (ApplicationConfigurationService).
+}

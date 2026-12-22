@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Beans de aplicación: el bean de la librería (hereda del abstracto los servicios de arquitectura) y cualquier otro
+  bean que necesite la lógica de negocio. General, pág. 41.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="simuR001" class="com.bbva.simu.lib.r001.impl.SIMUR001Impl" parent="simuR001Abstract"/>
+</beans>

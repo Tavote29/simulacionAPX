@@ -1,0 +1,41 @@
+meta {
+  name: 01 SIMUT001 Consultar cuenta
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/PGRestService
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  logical-transaction-code: SIMUT001
+  version-code: {{versionCode}}
+  country-code: {{countryCode}}
+  user-code: {{userCode}}
+  branch-code: {{branchCode}}
+}
+
+body:json {
+  {
+    "accountId": "0100000001"
+  }
+}
+
+tests {
+  test("HTTP 200 y Return-Code 00", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("return-code")).to.equal("00");
+  });
+
+  test("devuelve la cuenta", function() {
+    expect(res.getBody().data.account.accountId).to.equal("0100000001");
+  });
+}
+
+docs {
+  Caso feliz: Return-Code 00 y la cuenta en data.account.
+}
